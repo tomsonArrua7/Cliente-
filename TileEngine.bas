@@ -676,9 +676,11 @@ Public Sub ShowNextFrame()
                 If UserCiego Then
                     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0
                 Else
+                    Call UpdateDayNight
                     RenderScreen UserPos.X - AddtoUserPos.X, UserPos.Y - AddtoUserPos.Y, OffsetCounterX, OffsetCounterY
                 End If
                 
+                DrawText 1, 10, 50, GetGameTime(), D3DColorXRGB(255, 255, 255)
                 If ModoTrabajo Then DrawText 1, 10, 10, "MODO TRABAJO", D3DColorXRGB(255, 0, 0)
                 If Cartel Then DibujarCartel
                 Dialogos.Render
@@ -1386,7 +1388,7 @@ Set D3DDevice = D3D.CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, frmMain.Ren
        ' Initialize particles
     Call Engine_Init_ParticleEngine
 
-    base_light = D3DColorXRGB(255, 255, 255)
+    Call InitDayNight
 
 ReDim cfonts(1 To Val(GetVar(App.Path & "\Init\Fuentes\Fuentes.dat", "INIT", "MaxFuentes"))) As CustomFont
 Engine_Init_FontTextures
